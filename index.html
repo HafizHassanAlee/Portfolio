@@ -226,6 +226,10 @@ html{scrollbar-color:color-mix(in srgb,var(--ac) 55%,var(--bg)) var(--bg);accent
 .lg span em{display:block;margin-top:.15rem;font-style:normal;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac3)}
 .lg:hover{translate:0 -6px;border-color:var(--ac);box-shadow:0 18px 40px -20px color-mix(in srgb,var(--ac) 70%,transparent)}
 .lg:hover img{scale:1.15}.lg:hover span{color:var(--fg)}
+/* About: words light up as you read; stat numbers count up */
+.about p.sp .wd{color:color-mix(in srgb,var(--mut) 40%,transparent);transition:color .4s}
+.about p.sp .wd.on{color:var(--fg)}
+.stat strong{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -414,6 +418,19 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(init,150)})
  $$('.btn').forEach(b=>{if(b.disabled||b.getAttribute('aria-disabled')==='true')return;
   b.addEventListener('pointerenter',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--bx',(e.clientX-r.left)+'px');b.style.setProperty('--by',(e.clientY-r.top)+'px')});
   if(fine&&!calm){b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height;b.style.translate=`${(dx*10).toFixed(1)}px ${(dy*8).toFixed(1)}px`});b.addEventListener('pointerleave',()=>{b.style.translate=''})}})})();
+/* About: scroll-linked word highlight + count-up numbers */
+(function(){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,ps=$$('.about p');
+ ps.forEach(p=>{p.classList.add('sp');p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span class="wd${calm?' on':''}">${w}</span>`).join(' ')});
+ const W=ps.map(p=>[...p.querySelectorAll('.wd')]);
+ function upd(){const vh=innerHeight;ps.forEach((p,i)=>{const r=p.getBoundingClientRect(),k=Math.max(0,Math.min(1,(vh*.88-r.top)/(vh*.42))),n=Math.round(k*W[i].length);W[i].forEach((w,j)=>w.classList.toggle('on',j<n))})}
+ let busy=false;const go=()=>{if(!busy){busy=true;requestAnimationFrame(()=>{busy=false;upd()})}};
+ if(!calm){addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go()}
+ const nums=$$('.stat strong');nums.forEach(n=>{n.dataset.to=n.textContent.trim();n.dataset.from=+n.dataset.to>1000?'2000':'0'});
+ if(calm||!('IntersectionObserver' in window))return;
+ nums.forEach(n=>n.textContent=n.dataset.from);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=e.target,a=+n.dataset.from,b=+n.dataset.to,t0=performance.now();
+  (function tick(t){const k=Math.min(1,(t-t0)/1300),v=1-Math.pow(1-k,3);n.textContent=Math.round(a+(b-a)*v);if(k<1)requestAnimationFrame(tick)})(t0)}),{threshold:.6});
+ nums.forEach(n=>io.observe(n))})();
 /* Card spotlight */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
 /* Command palette (Ctrl/Cmd + K) */

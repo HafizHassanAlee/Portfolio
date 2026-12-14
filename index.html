@@ -230,6 +230,20 @@ html{scrollbar-color:color-mix(in srgb,var(--ac) 55%,var(--bg)) var(--bg);accent
 .about p.sp .wd{color:color-mix(in srgb,var(--mut) 40%,transparent);transition:color .4s}
 .about p.sp .wd.on{color:var(--fg)}
 .stat strong{font-variant-numeric:tabular-nums}
+/* Portfolio identity: hero tag + side rail with section index */
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.ptag{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.1rem;padding:.4rem .85rem;border:1px solid var(--glass-b);border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.ptag i{width:7px;height:7px;border-radius:50%;background:var(--ac);animation:pulse 2.4s infinite}
+#rail{position:fixed;right:1.2rem;top:50%;translate:0 -50%;z-index:20;display:none;flex-direction:column;align-items:center;gap:1.1rem}
+@media(min-width:1240px){#rail{display:flex}}
+.rl-t{writing-mode:vertical-rl;font:500 .66rem var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--mut)}
+.rl-d{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.rl-d a{position:relative;display:block;width:6px;height:6px;border-radius:99px;background:var(--line);border:1px solid color-mix(in srgb,var(--ac) 25%,var(--line));transition:height .35s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.rl-d a::before{content:"";position:absolute;inset:-6px -10px}
+.rl-d a::after{content:attr(data-n);position:absolute;right:1.4rem;top:50%;translate:6px -50%;opacity:0;white-space:nowrap;font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);transition:opacity .25s,translate .25s;pointer-events:none}
+.rl-d a:hover::after,.rl-d a.on::after{opacity:1;translate:0 -50%}
+.rl-d a.on{height:24px;border-color:transparent;background:linear-gradient(180deg,var(--ac),var(--ac3));box-shadow:0 0 12px color-mix(in srgb,var(--ac) 60%,transparent)}.rl-d a.on::after{color:var(--ac)}
+.rl-n{font:500 .7rem var(--mono);color:var(--mut)}.rl-n b{color:var(--fg);font-weight:600}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -247,6 +261,7 @@ html{scrollbar-color:color-mix(in srgb,var(--ac) 55%,var(--bg)) var(--bg);accent
 <main>
 <section class="hero" id="home"><div class="wrap hgrid">
  <div>
+  <p class="ptag"><i></i>Portfolio · <span id="py"></span></p>
   <p class="hello">Hello, I’m</p><h1>Muhammad Hassan Ali</h1><p class="role">Aspiring AI/ML Engineer</p>
   <p class="tagl">Computer Science Student | Python Developer | Full Stack Developer</p>
   <p class="intro">I’m fascinated by how artificial intelligence turns data into useful decisions. I build practical software with Python, FastAPI and JavaScript, and I’m steadily growing toward AI engineering by solving real problems with real projects.</p>
@@ -431,6 +446,15 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(init,150)})
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=e.target,a=+n.dataset.from,b=+n.dataset.to,t0=performance.now();
   (function tick(t){const k=Math.min(1,(t-t0)/1300),v=1-Math.pow(1-k,3);n.textContent=Math.round(a+(b-a)*v);if(k<1)requestAnimationFrame(tick)})(t0)}),{threshold:.6});
  nums.forEach(n=>io.observe(n))})();
+/* Portfolio identity: year tag, side rail with section index, tab-title nudge */
+(function(){const S=[['home','Home'],['about','About'],['skills','Skills'],['experience','Experience'],['projects','Projects'],['achievements','Achievements'],['rumiware','RumiWare'],['contact','Contact']],y=new Date().getFullYear();
+ $('#py').textContent=y;
+ const r=document.createElement('aside');r.id='rail';r.setAttribute('aria-label','Page position');
+ r.innerHTML=`<span class="rl-t">Portfolio ’${String(y).slice(2)}</span><ol class="rl-d">${S.map(([id,n])=>`<li><a href="#${id}" data-n="${n}" aria-label="${n}"></a></li>`).join('')}</ol><span class="rl-n"><b id="rl-i">01</b>/${String(S.length).padStart(2,'0')}</span>`;
+ document.body.appendChild(r);
+ const A=[...r.querySelectorAll('a')],secs=S.map(([id])=>document.getElementById(id));A[0].classList.add('on');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=secs.indexOf(e.target);A.forEach((a,j)=>a.classList.toggle('on',j===i));$('#rl-i').textContent=String(i+1).padStart(2,'0')}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&io.observe(s))}
+ const T=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Come back soon · Hassan Ali':T})})();
 /* Card spotlight */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
 /* Command palette (Ctrl/Cmd + K) */

@@ -230,10 +230,17 @@ html{scrollbar-color:color-mix(in srgb,var(--ac) 55%,var(--bg)) var(--bg);accent
 .about p.sp .wd{color:color-mix(in srgb,var(--mut) 40%,transparent);transition:color .4s}
 .about p.sp .wd.on{color:var(--fg)}
 .stat strong{font-variant-numeric:tabular-nums}
-/* Portfolio identity: hero tag */
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
-.ptag{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.1rem;padding:.4rem .85rem;border:1px solid var(--glass-b);border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.ptag i{width:7px;height:7px;border-radius:50%;background:var(--ac);animation:pulse 2.4s infinite}
+/* Hero text: refined typography + staggered entrance after the intro */
+@keyframes up{from{opacity:0;translate:0 22px}}
+.hello{display:flex;align-items:center;gap:.75rem;letter-spacing:.06em}
+.hello::before{content:"";width:30px;height:1px;background:linear-gradient(90deg,var(--ac),var(--ac3))}
+.tagl{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.9rem;font:500 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tagl span+span::before{content:"";display:inline-block;width:4px;height:4px;margin-right:.9rem;border-radius:50%;background:var(--ac);vertical-align:middle}
+.intro{max-width:52ch;margin-top:1.4rem;font-size:1.1rem;line-height:1.75}
+.intro b{color:var(--fg);font-weight:600;padding-bottom:2px;background:linear-gradient(90deg,var(--ac),var(--ac3)) 0 100%/100% 2px no-repeat}
+.htx>*{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.htx>:nth-child(2){animation-delay:.1s}.htx>:nth-child(3){animation-delay:.2s}.htx>:nth-child(4){animation-delay:.3s}.htx>:nth-child(5){animation-delay:.4s}.htx>:nth-child(6){animation-delay:.5s}.htx>:nth-child(7){animation-delay:.6s}
+.hero-pre .htx>*{animation:none;opacity:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -250,11 +257,10 @@ html{scrollbar-color:color-mix(in srgb,var(--ac) 55%,var(--bg)) var(--bg);accent
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hgrid">
- <div>
-  <p class="ptag"><i></i>Portfolio · <span id="py"></span></p>
+ <div class="htx">
   <p class="hello">Hello, I’m</p><h1>Muhammad Hassan Ali</h1><p class="role">Aspiring AI/ML Engineer</p>
-  <p class="tagl">Computer Science Student | Python Developer | Full Stack Developer</p>
-  <p class="intro">I’m fascinated by how artificial intelligence turns data into useful decisions. I build practical software with Python, FastAPI and JavaScript, and I’m steadily growing toward AI engineering by solving real problems with real projects.</p>
+  <p class="tagl"><span>Computer Science Student</span><span>Python Developer</span><span>Full-Stack Developer</span></p>
+  <p class="intro">I build practical software with <b>Python</b>, <b>FastAPI</b> and <b>JavaScript</b>, and I’m growing toward AI engineering one real project at a time. What fascinates me most is how data turns into useful decisions.</p>
   <div class="ctas"><a class="btn pri" href="#projects">Explore My Work</a><a class="btn" href="#contact">Contact Me</a></div>
   <div class="soc"><a class="btn" href="https://github.com/HafizHassanAlee" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn" href="https://www.linkedin.com/in/hassan-alee/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
  </div>
@@ -342,6 +348,7 @@ building in public<span class="cur"></span></pre></div>
 /* EDIT HERE: add your email and a CV file path (e.g. "Hassan-Ali-CV.pdf") */
 const CONFIG={email:"",cv:""};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+document.documentElement.classList.add('hero-pre');setTimeout(()=>document.documentElement.classList.remove('hero-pre'),6000);
 $('#yr').textContent=new Date().getFullYear();
 (function(){const h=$('h1'),t=h.textContent.trim();h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch">${c}</span>`).join('')}</span>`).join(' ')})();
 try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
@@ -436,9 +443,8 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(init,150)})
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=e.target,a=+n.dataset.from,b=+n.dataset.to,t0=performance.now();
   (function tick(t){const k=Math.min(1,(t-t0)/1300),v=1-Math.pow(1-k,3);n.textContent=Math.round(a+(b-a)*v);if(k<1)requestAnimationFrame(tick)})(t0)}),{threshold:.6});
  nums.forEach(n=>io.observe(n))})();
-/* Portfolio identity: year in hero tag, tab-title nudge */
-(function(){$('#py').textContent=new Date().getFullYear();
- const T=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Come back soon · Hassan Ali':T})})();
+/* Tab-title nudge */
+(function(){const T=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Come back soon · Hassan Ali':T})})();
 /* Card spotlight */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
 /* Command palette (Ctrl/Cmd + K) */
@@ -478,12 +484,12 @@ tt.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: red
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
  els.forEach((e,i)=>{e.style.transitionDelay=(i%3)*70+'ms';io.observe(e)});document.documentElement.classList.add('js-r')}catch(e){}})();
 /* Intro splash */
-(function(){const el=$('#intro');if(!el)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
+(function(){const el=$('#intro');if(!el)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();document.documentElement.classList.remove('hero-pre');return}
  const root=document.documentElement;root.classList.add('intro-lock');
  const A=[74,222,128],B=[34,211,238];let n=0;
  $('#in-name').innerHTML=[['Hassan','w1'],['Ali','w2']].map(([w,c])=>`<span class="wd ${c}">${[...w].map((ch,j)=>{const k=j/Math.max(1,w.length-1),col=c==='w2'?` style="color:rgb(${A.map((v,m)=>Math.round(v+(B[m]-v)*k)).join(',')})"`:'';return `<span class="ch"><span style="--i:${n++}"><span${col}>${ch}</span></span></span>`}).join('')}</span>`).join('<span class="sp"></span>');
  const bar=$('#in-bar i');let gone=false;
- function exit(){if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>{el.remove();root.classList.remove('intro-lock')},900)}
+ function exit(){if(gone)return;gone=true;root.classList.remove('hero-pre');el.classList.add('out');setTimeout(()=>{el.remove();root.classList.remove('intro-lock')},900)}
  const D=2400,t0=performance.now();
  (function tick(now){if(gone)return;const t=Math.min(1,(now-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;bar.style.transform=`scaleX(${e})`;if(t<1)requestAnimationFrame(tick);else setTimeout(exit,350)})(t0);
  el.addEventListener('click',exit);addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter')exit()})})();

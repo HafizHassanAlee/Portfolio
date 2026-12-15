@@ -4,6 +4,10 @@ A responsive, single-page portfolio showcasing my software development journey, 
 
 🌐 **Live website:** [hafizhassanalee.github.io/Portfolio](https://hafizhassanalee.github.io/Portfolio/)
 
+## Portfolio Screenshot
+
+![Portfolio website screenshot](portfolio-screenshot.png)
+
 ## About
 
 I'm a Computer Science undergraduate focused on Python, backend development, and building practical web applications. I'm currently strengthening my foundations in software engineering while working toward a career in AI/ML engineering.

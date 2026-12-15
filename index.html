@@ -241,6 +241,13 @@ html{scrollbar-color:color-mix(in srgb,var(--ac) 55%,var(--bg)) var(--bg);accent
 .htx>*{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
 .htx>:nth-child(2){animation-delay:.1s}.htx>:nth-child(3){animation-delay:.2s}.htx>:nth-child(4){animation-delay:.3s}.htx>:nth-child(5){animation-delay:.4s}.htx>:nth-child(6){animation-delay:.5s}.htx>:nth-child(7){animation-delay:.6s}
 .hero-pre .htx>*{animation:none;opacity:0}
+/* Hero wow: decode reveal, light wave across the name, cursor light */
+@keyframes lockf{0%{color:var(--ac3);text-shadow:0 0 20px color-mix(in srgb,var(--ac) 70%,transparent)}}
+@keyframes glint{0%,16%,100%{color:var(--fg);text-shadow:none}8%{color:var(--ac);text-shadow:0 0 26px color-mix(in srgb,var(--ac) 60%,transparent)}}
+h1 .ch.lock{animation:lockf .8s ease-out}
+h1.glint .ch{animation:glint 7s ease-in-out infinite;animation-delay:calc(var(--i)*90ms + 800ms)}
+h1.glint .ch:hover{animation:none}
+.hero::before{display:block;background-image:radial-gradient(460px circle at var(--hx,72%) var(--hy,28%),color-mix(in srgb,var(--ac) 15%,transparent),transparent 70%);background-size:auto;-webkit-mask-image:none;mask-image:none;opacity:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -445,6 +452,19 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(init,150)})
  nums.forEach(n=>io.observe(n))})();
 /* Tab-title nudge */
 (function(){const T=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'Come back soon · Hassan Ali':T})})();
+/* Hero wow: cursor light + name/role decode reveal + light wave */
+(function(){const hero=$('#home');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--hx',(e.clientX-r.left)+'px');hero.style.setProperty('--hy',(e.clientY-r.top)+'px')},{passive:true});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const root=document.documentElement,h=$('h1'),hs=[...h.querySelectorAll('.ch')],role=$('.role'),rt=role.textContent,G='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789<>/{}[]#$%&*+=',rnd=()=>G[Math.floor(Math.random()*G.length)];
+ hs.forEach((el,i)=>{el.dataset.r=el.textContent;el.style.setProperty('--i',i)});
+ const hl=hs.map((_,i)=>260+i*62+Math.random()*140),rl=[...rt].map((_,i)=>800+i*34+Math.random()*100),rEnd=rl[rl.length-1];let ran=false;
+ function go(){if(ran)return;ran=true;const w=hs.map(el=>el.getBoundingClientRect().width);hs.forEach((el,i)=>{el.style.width=w[i]+'px';el.style.textAlign='center';el.textContent=rnd()});
+  const t0=performance.now();let last=0;
+  (function f(now){const t=now-t0,tick=now-last>55;if(tick)last=now;let pend=0;
+   hs.forEach((el,i)=>{if(el.dataset.d)return;if(t>=hl[i]){el.textContent=el.dataset.r;el.dataset.d=1;el.style.width='';el.style.textAlign='';el.classList.add('lock')}else{pend++;if(tick)el.textContent=rnd()}});
+   if(t>=rEnd)role.textContent=rt;else{pend++;if(tick){let o='';for(let i=0;i<rt.length;i++)o+=(rt[i]===' '||t>=rl[i])?rt[i]:rnd();role.textContent=o}}
+   if(pend)requestAnimationFrame(f);else setTimeout(()=>h.classList.add('glint'),500)})(t0)}
+ if(root.classList.contains('hero-pre'))new MutationObserver(()=>{if(!root.classList.contains('hero-pre'))go()}).observe(root,{attributes:true,attributeFilter:['class']});else go()})();
 /* Card spotlight */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
 /* Command palette (Ctrl/Cmd + K) */

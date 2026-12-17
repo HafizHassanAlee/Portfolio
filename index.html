@@ -249,6 +249,18 @@ h1.glint .ch{animation:glint 7s ease-in-out infinite;animation-delay:calc(var(--
 h1.glint .ch:hover{animation:none}
 .hero::before{display:block;background-image:radial-gradient(460px circle at var(--hx,72%) var(--hy,28%),color-mix(in srgb,var(--ac) 15%,transparent),transparent 70%);background-size:auto;-webkit-mask-image:none;mask-image:none;opacity:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Signature AI orbit artwork — custom vector asset */
+.hvis{isolation:isolate}
+.hvis::before{content:"";position:absolute;z-index:0;inset:-18% -22%;pointer-events:none;background:url("ai-orbit.svg") center/contain no-repeat;opacity:.82;transform-origin:50% 50%;animation:orbit-breathe 24s ease-in-out infinite}
+.hvis::after{content:"SYSTEMS / THINKING IN MOTION";position:absolute;z-index:3;right:-2%;top:4%;padding:.55rem .8rem;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(12px);color:var(--ac2);font:500 .65rem var(--mono);letter-spacing:.12em;box-shadow:var(--sh)}
+.hvis .portrait{z-index:1;background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
+.hvis .portrait img{filter:drop-shadow(0 22px 24px rgba(0,0,0,.32))}
+.hvis .portrait .sheen{border-radius:32px}
+.hvis .chip{z-index:4}
+@keyframes orbit-breathe{0%,100%{transform:rotate(-4deg) scale(.96)}50%{transform:rotate(4deg) scale(1.04)}}
+@media(max-width:900px){.hvis::before{inset:-16% -10%;opacity:.7}.hvis::after{right:0;top:0}}
+@media(prefers-reduced-motion:reduce){.hvis::before{animation:none}}
 </style>
 </head>
 <body>
@@ -353,7 +365,7 @@ building in public<span class="cur"></span></pre></div>
 
 <script>
 /* EDIT HERE: add your email and a CV file path (e.g. "Hassan-Ali-CV.pdf") */
-const CONFIG={email:"",cv:""};
+const CONFIG={email:"hafizhassanali228@gmail.com",cv:""};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 document.documentElement.classList.add('hero-pre');setTimeout(()=>document.documentElement.classList.remove('hero-pre'),6000);
 $('#yr').textContent=new Date().getFullYear();
